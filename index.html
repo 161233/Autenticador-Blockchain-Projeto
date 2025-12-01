@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Autenticador de Dados Blockchain</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        #dataInput { width: 100%; height: 100px; margin-bottom: 10px; padding: 10px; }
+        .controls { margin-bottom: 20px; }
+        button { padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+        #feedback { font-weight: bold; padding: 10px; border: 1px solid #ccc; }
+        .success { color: green; border-color: green; }
+        .error { color: red; border-color: red; }
+        .info { color: blue; border-color: blue; }
+    </style>
+</head>
+<body>
+
+    <h1>Autenticador de Arquivos com Blockchain</h1>
+
+    <div class="controls">
+        <h2>1. Gerar e Registrar Hash</h2>
+        <p>Cole o texto ou dado que deseja registrar para gerar o Hash Keccak256.</p>
+        <textarea id="dataInput" placeholder="Cole o texto ou dado aqui..."></textarea>
+        <button id="hashAndRegisterButton">Gerar Hash e Registrar</button>
+        <p id="generatedHash" class="info">Hash Gerado:</p>
+    </div>
+
+    <hr>
+
+    <div class="controls">
+        <h2>2. Verificar Autenticidade</h2>
+        <input type="text" id="hashToVerify" placeholder="Cole o Hash Keccak256 para verificar..." style="width: 80%;">
+        <button id="verifyButton">Verificar Registro</button>
+    </div>
+
+    <p id="feedback" class="info">Status: Conecte o Metamask e use a Testnet Sepolia.</p>
+
+    <script src="https://unpkg.com/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
